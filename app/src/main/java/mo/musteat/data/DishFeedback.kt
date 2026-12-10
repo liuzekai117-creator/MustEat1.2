@@ -30,13 +30,15 @@ internal data class DishFeedback(val total: Int = 0, val up: Int = 0, val down: 
 }
 
 // Traditional and simplified dish names share a search key; the original menu spelling stays visible.
-private val simplified = "鸡饭烧猪肠汤鲜虾鱼面酱烤鸭饼锅韩顺龙卤浆奶酥盐葱丝热冻铁鹅兰蔬杂宝腊虾"
-private val traditional = "雞飯燒豬腸湯鮮蝦魚麵醬烤鴨餅鍋韓順龍滷漿奶酥鹽蔥絲熱凍鐵鵝蘭蔬雜寶臘蝦"
+// Per-character ICU Traditional-Simplified mappings keep partial queries consistent on Android 8+.
+private val simplifiedForSearch by lazy {
+    requireNotNull(DishFeedback::class.java.getResourceAsStream("/mo/musteat/data/han-search-pairs.txt"))
+        .bufferedReader(Charsets.UTF_8).useLines { lines -> lines.associate { it[0] to it[1] } }
+}
+
 internal fun dishSearchKey(name: String): String = buildString {
     for (ch in Normalizer.normalize(name, Normalizer.Form.NFKC).lowercase()) {
-        if (ch.isWhitespace()) continue
-        val index = simplified.indexOf(ch)
-        append(if (index >= 0) traditional[index] else ch)
+        if (!ch.isWhitespace()) append(simplifiedForSearch[ch] ?: ch)
     }
 }
 

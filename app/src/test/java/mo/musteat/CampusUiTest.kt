@@ -81,11 +81,13 @@ class CampusUiTest {
     @Test
     fun searchByDishAndCommentOnItsReview() {
         ui.onNodeWithText("選擇餐廳").performClick()
-        ui.onNode(hasSetTextAction()).performTextInput("紅燒牛肉麵")
-        ui.onNodeWithText("小倆口  ›").performClick()
-        ui.onNodeWithText("查看菜單").performClick()
-        ui.onNodeWithText("菜單").assertIsDisplayed()
-        ui.onNodeWithText("紅燒牛肉麵").performClick()
+        val search = ui.onNode(hasSetTextAction())
+        for (term in listOf("红", "红烧", "红烧牛肉面", "紅燒牛肉麵", "牛肉")) {
+            search.performTextReplacement(term)
+            ui.onNodeWithText("相關菜品").assertIsDisplayed()
+            ui.onNodeWithText("小倆口").assertExists()
+        }
+        ui.onNode(hasText("紅燒牛肉麵") and hasText("小倆口") and hasClickAction()).performClick()
         ui.onNodeWithText("菜品食評").assertIsDisplayed()
         ui.onNodeWithText("寫食評").performClick()
         register("同學")

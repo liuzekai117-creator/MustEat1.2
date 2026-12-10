@@ -360,6 +360,7 @@ internal fun MustEatApp(model: CampusModel) {
                                     query,
                                     { query = it },
                                     { go("shop/$it") },
+                                    { go("dish/$it") },
                                     ::back,
                                 )
                             "shop" -> if (activeShop != null) {

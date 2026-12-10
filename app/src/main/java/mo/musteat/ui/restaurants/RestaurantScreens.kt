@@ -29,12 +29,17 @@ internal fun LazyListScope.restaurantIndex(
     query: String,
     chooseQuery: (String) -> Unit,
     openShop: (String) -> Unit,
+    openDish: (String) -> Unit,
     back: () -> Unit,
 ) {
     val menus = dishes.groupBy { it.s("shop") }
-    val term = query.trim()
-    val matches = shops.filter { shop -> shop.s("name").contains(term, true) ||
-        menus[shop.s("id")].orEmpty().any { it.s("name").contains(term, true) } }
+    val term = dishSearchKey(query)
+    val shopNames = shops.associate { it.s("id") to it.s("name") }
+    val suggestions = if (term.isEmpty()) emptyList() else dishes.filter {
+        it.s("shop") in shopNames && dishSearchKey(it.s("name")).contains(term)
+    }
+    val matchingShopIds = suggestions.map { it.s("shop") }.toSet()
+    val matches = shops.filter { term.isEmpty() || it.s("id") in matchingShopIds || dishSearchKey(it.s("name")).contains(term) }
     item {
         Row(verticalAlignment = Alignment.CenterVertically) {
             BackButton(back)
@@ -57,6 +62,17 @@ internal fun LazyListScope.restaurantIndex(
             leadingIcon = { Icon(Icons.Filled.Search, null) },
             colors = TextFieldDefaults.colors(unfocusedContainerColor = Biscuit, focusedContainerColor = Biscuit, focusedIndicatorColor = Color.Transparent, unfocusedIndicatorColor = Color.Transparent),
         )
+    }
+    if (suggestions.isNotEmpty()) item { Heading("相關菜品") }
+    items(suggestions, key = { "suggestion/" + it.s("id") }) { dish ->
+        Row(Modifier.fillMaxWidth().paperCard().clickable { openDish(dish.s("id")) }.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(dish.s("name"), color = Ink, fontWeight = FontWeight.Bold)
+                Text(shopNames.getValue(dish.s("shop")), color = Muted, style = MaterialTheme.typography.bodySmall)
+            }
+            Text("›", color = Caramel)
+        }
     }
     if (matches.isEmpty()) item { Text("沒有符合的餐廳或菜品") }
     items(matches.chunked(2)) { pair ->
