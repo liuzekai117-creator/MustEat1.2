@@ -1,0 +1,364 @@
+{
+  "shops": [
+    {
+      "id": "noodle",
+      "name": "小倆口",
+      "photo": "shop_noodle",
+      "gallery": "meal_noodle"
+    },
+    {
+      "id": "cafe",
+      "name": "香江冰室",
+      "photo": "shop_cafe",
+      "gallery": ""
+    },
+    {
+      "id": "korean",
+      "name": "韓順英",
+      "photo": "shop_korean",
+      "gallery": ""
+    },
+    {
+      "id": "bao",
+      "name": "飽島",
+      "photo": "shop_bao",
+      "gallery": "meal_bao"
+    },
+    {
+      "id": "bbq",
+      "name": "至尊燒味",
+      "photo": "shop_bbq",
+      "gallery": "meal_bbq"
+    },
+    {
+      "id": "nanyang",
+      "name": "南洋巴打",
+      "photo": "shop_nanyang",
+      "gallery": "meal_nanyang"
+    },
+    {
+      "id": "long",
+      "name": "隆江豬腳飯",
+      "photo": "shop_long",
+      "gallery": "meal_long"
+    },
+    {
+      "id": "chao",
+      "name": "潮汕粿條湯",
+      "photo": "shop_chao",
+      "gallery": "meal_chao"
+    },
+    {
+      "id": "bun",
+      "name": "包子哥",
+      "photo": "shop_bun",
+      "gallery": ""
+    },
+    {
+      "id": "grill",
+      "name": "大將",
+      "photo": "shop_grill",
+      "gallery": ""
+    },
+    {
+      "id": "iron",
+      "name": "星辰鐵板燒",
+      "photo": "shop_iron",
+      "gallery": ""
+    },
+    {
+      "id": "japan",
+      "name": "名丼廚",
+      "photo": "shop_japan",
+      "gallery": ""
+    },
+    {
+      "id": "coffee",
+      "name": "I·ESPRESSO",
+      "photo": "shop_coffee",
+      "gallery": ""
+    }
+  ],
+  "dishes": [
+    {
+      "id": "d0",
+      "shop": "noodle",
+      "name": "紅燒牛肉麵",
+      "price": 42,
+      "photo": ""
+    },
+    {
+      "id": "d1",
+      "shop": "korean",
+      "name": "巖燒肥牛石鍋拌飯",
+      "price": 55,
+      "photo": ""
+    },
+    {
+      "id": "d2",
+      "shop": "bao",
+      "name": "招牌滷肉飯",
+      "price": 39,
+      "photo": ""
+    },
+    {
+      "id": "d3",
+      "shop": "bbq",
+      "name": "蜜汁腩叉飯",
+      "price": 44,
+      "photo": ""
+    },
+    {
+      "id": "d4",
+      "shop": "nanyang",
+      "name": "芝士牛肉拌飯",
+      "price": null,
+      "photo": ""
+    },
+    {
+      "id": "d5",
+      "shop": "long",
+      "name": "招牌隆江豬腳飯",
+      "price": 49,
+      "photo": ""
+    },
+    {
+      "id": "d6",
+      "shop": "chao",
+      "name": "鮮肉肉丸粿條",
+      "price": 43,
+      "photo": ""
+    },
+    {
+      "id": "d7",
+      "shop": "japan",
+      "name": "和風肥牛丼",
+      "price": 48,
+      "photo": ""
+    },
+    {
+      "id": "d8",
+      "shop": "japan",
+      "name": "照燒雞扒飯",
+      "price": 45,
+      "photo": ""
+    },
+    {
+      "id": "d9",
+      "shop": "grill",
+      "name": "經典汁燒肥牛丼",
+      "price": 58,
+      "photo": ""
+    },
+    {
+      "id": "d10",
+      "shop": "bao",
+      "name": "金牌雞腿飯",
+      "price": 52,
+      "photo": ""
+    }
+  ],
+  "posts": [
+    {
+      "id": "sample_bbq",
+      "author": "阿晴",
+      "uid": "",
+      "created": 1760000000,
+      "shop": "bbq",
+      "dish": "",
+      "tag": "推薦",
+      "body": "我喜歡先把醬汁拌進飯裡，再留幾口白飯配青菜，吃到最後剛剛好。",
+      "photo": "meal_bbq",
+      "likes": 0,
+      "liked": false,
+      "comments": [
+        {
+          "id": "sample_bbq_reply",
+          "uid": "sample_reader",
+          "author": "小岑",
+          "created": 1760000090,
+          "body": "醬汁是另外裝的嗎？我喜歡留一點蘸著吃。"
+        }
+      ]
+    },
+    {
+      "id": "sample_nanyang",
+      "author": "阿澄",
+      "uid": "",
+      "created": 1759999999,
+      "shop": "nanyang",
+      "dish": "",
+      "tag": "",
+      "body": "今天想吃點口味重的，就選了南洋巴打。拍張照片記下來，下次約同學一起試試。",
+      "photo": "meal_nanyang",
+      "likes": 0,
+      "liked": false,
+      "comments": [
+        {
+          "id": "sample_nanyang_reply",
+          "uid": "sample_reader",
+          "author": "小岑",
+          "created": 1760000089,
+          "body": "正合我胃口！下次下課一起去。"
+        }
+      ]
+    },
+    {
+      "id": "sample_long",
+      "author": "阿澄",
+      "uid": "",
+      "created": 1759999998,
+      "shop": "long",
+      "dish": "",
+      "tag": "推薦",
+      "body": "下午上課前想吃飽一點，這份飯的分量剛好適合我。",
+      "photo": "meal_long",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_noodle",
+      "author": "阿澄",
+      "uid": "",
+      "created": 1759999997,
+      "shop": "noodle",
+      "dish": "",
+      "tag": "",
+      "body": "下課後和同學來吃麵，拍下了這碗湯。現在看照片，還能想起剛端上桌時冒著熱氣的樣子。",
+      "photo": "meal_noodle",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_bao",
+      "author": "阿澄",
+      "uid": "",
+      "created": 1759999996,
+      "shop": "bao",
+      "dish": "",
+      "tag": "",
+      "body": "午餐想換個口味，就在飽島點了一份飯，打包帶回去慢慢吃。",
+      "photo": "meal_bao",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_chao",
+      "author": "阿澄",
+      "uid": "",
+      "created": 1759999995,
+      "shop": "chao",
+      "dish": "",
+      "tag": "",
+      "body": "想喝熱湯的時候，我會先去看看潮汕粿條湯。",
+      "photo": "meal_chao",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_0",
+      "author": "小林",
+      "uid": "",
+      "created": 1759999900,
+      "shop": "noodle",
+      "dish": "d0",
+      "tag": "推薦",
+      "body": "我喜歡先喝兩口湯，再把麵拌開。牛肉燉得很軟，四十多元吃完這一碗，正好趕上下一節課。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": [],
+      "paidPrice": 42,
+      "paidAt": 1759999900000
+    },
+    {
+      "id": "sample_dish_1",
+      "author": "阿晴",
+      "uid": "",
+      "created": 1759999840,
+      "shop": "noodle",
+      "dish": "d0",
+      "tag": "推薦",
+      "body": "湯底有一點辣。我吃到一半才加蔥，蔥香更明顯了。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_2",
+      "author": "阿岑",
+      "uid": "",
+      "created": 1759999780,
+      "shop": "noodle",
+      "dish": "d0",
+      "tag": "避雷",
+      "body": "我平時吃得比較清淡，這碗湯對我來說口味有點重，下次想問問能不能少放點辣。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_3",
+      "author": "小葉",
+      "uid": "",
+      "created": 1759999720,
+      "shop": "bao",
+      "dish": "d2",
+      "tag": "推薦",
+      "body": "滷汁拌飯很下飯。今天午餐預算是四十元，點這份剛好。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_4",
+      "author": "小方",
+      "uid": "",
+      "created": 1759999660,
+      "shop": "nanyang",
+      "dish": "d4",
+      "tag": "一般",
+      "body": "起司拌開後味道挺濃的，和朋友交換著吃幾口，分量剛好。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_5",
+      "author": "阿晴",
+      "uid": "",
+      "created": 1759999600,
+      "shop": "nanyang",
+      "dish": "d4",
+      "tag": "避雷",
+      "body": "趕著去上課，最後幾口飯都涼了，起司也有點黏。下次想多留點時間，趁熱吃完。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    },
+    {
+      "id": "sample_dish_6",
+      "author": "小林",
+      "uid": "",
+      "created": 1759999540,
+      "shop": "nanyang",
+      "dish": "d4",
+      "tag": "避雷",
+      "body": "我喜歡口感乾爽一點的拌飯，今天加了起司，對我來說味道有點濃。",
+      "photo": "",
+      "likes": 0,
+      "liked": false,
+      "comments": []
+    }
+  ],
+  "demoRevision": 2
+}
